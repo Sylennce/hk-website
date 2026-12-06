@@ -40,10 +40,9 @@ section,footer{position:relative;z-index:2}
 
 /* ---------- hero: a wall of live sites, one free spot ---------- */
 #hero{height:100vh;height:var(--screen,100svh);min-height:560px;overflow:hidden;background:#1a1613;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.wall{position:absolute;inset:-2% 0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px}
-.p{position:relative;opacity:0;transform:scale(1.25) rotate(var(--r));box-shadow:0 8px 20px #0009;border:0;padding:0;background:#151312;cursor:pointer;overflow:hidden}
+.wall{position:absolute;inset:-2% 0;pointer-events:none;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px}
+.p{position:relative;opacity:0;transform:scale(1.25) rotate(var(--r));box-shadow:0 8px 20px #0009;border:0;padding:0;background:#151312;overflow:hidden}
 .p .pi{position:absolute;inset:0;filter:brightness(.42) saturate(.75);transition:filter .25s,transform .25s}
-.p:hover .pi,.p:focus-visible .pi{filter:brightness(.95);transform:scale(1.05)}
 .p img,.p video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover}
 .p .fit{background:#000}.p .fit img,.p .fit video{inset:7%;width:86%;height:86%;object-fit:contain}
 .p video{opacity:0;transition:opacity .4s}.p video.go{opacity:1}
@@ -239,7 +238,7 @@ section{scroll-margin-top:52px}
 </header>
 
 <section id="hero">
-  <div class="wall" id="wall"></div><div class="veil"></div>
+  <div class="wall" id="wall" aria-hidden="true"></div><div class="veil"></div>
   <div class="pitch">
     <h1>People look you up before they book you.</h1>
     <p>Give them one link that shows your work at its best.</p>
@@ -345,11 +344,11 @@ section{scroll-margin-top:52px}
 const S=[["haylie-hansen","Haylie Hansen","Sweet one minute, a little bit mean the next.","https://hayliehansen.com/"],
 ["joseph-mckerricher","Joseph Mckerricher","Don't make him ask twice.","https://josephmckerricher.com/"],
 ["brooklyn-hislop-v2","Brooklyn Hislop","Leading lady energy.","https://brooklynhislop.com/"],
-["harrison-keen","Harrison Keen","Ready for his close-up.","https://harrisonkeen.tech/acting/"],
+["suzan-nowaczynski","Suzan Nowaczynski","Glamour, with a bite.","https://suzannowaczynski.com/"],
 ["noah-stephens","Noah Stephens","Charm comes easy.","https://noahstephens.me/"],
 ["michael-wattel","Michael Wattel","Money can't fix everything.","https://michaelwattel.com/"]];
-/* the hero wall also shows these live sites; they are not in Now showing, so their posters just scroll down to it */
-const W=S.concat([["evan-bacic","Evan Bacic"],["kylan-mackenzie","Kylan MacKenzie"]]);
+/* the hero wall also shows these live sites (not in Now showing); the wall is pure background, nothing on it is clickable */
+const W=S.concat([["harrison-keen","Harrison Keen"],["evan-bacic","Evan Bacic"],["kylan-mackenzie","Kylan MacKenzie"],["jayda-stephens","Jayda Stephens"],["natasha-rimar","Natasha Rimar"]]);
 const SOON=new Set([]);   // slugs not public yet: caption says Coming Soon, no link (only live sites are shown)
 const FIT=new Set(['harrison-keen']);   // name runs edge to edge in the clip: shrink it inside its wall poster so it isn't cropped
 const $=id=>document.getElementById(id);
@@ -360,8 +359,8 @@ const LEN=5;                                   // seconds in every clip
 
 /* ---------- hero wall: every poster is the real site, moving ---------- */
 /* orders chosen so the same site never sits next to itself, even diagonally */
-(matchMedia('(max-aspect-ratio:3/4)').matches?[3,4,2,6,5,0,7,1,6,2,5,3,1,0,7,4]:[1,3,7,6,2,5,0,1,6,7,2,5,4,3,0,4]).forEach((o,j)=>$('wall').insertAdjacentHTML('beforeend',
-  `<button class="p up" data-i="${o}" aria-label="See ${W[o][1]}'s site" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${FIT.has(W[o][0])?' fit':''}">${img(W[o][0])}</span></button>`));
+(matchMedia('(max-aspect-ratio:3/4)').matches?[3,2,10,9,1,0,2,6,7,5,8,4,3,9,0,10]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).forEach((o,j)=>$('wall').insertAdjacentHTML('beforeend',
+  `<div class="p up" data-i="${o}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${FIT.has(W[o][0])?' fit':''}">${img(W[o][0])}</span></div>`));
 if(!RM)[...$('wall').children].forEach((p,j)=>{
   if(getComputedStyle(p).display==='none')return;
   setTimeout(()=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
@@ -369,7 +368,6 @@ if(!RM)[...$('wall').children].forEach((p,j)=>{
     v.addEventListener('loadedmetadata',()=>{v.currentTime=(j*1.7)%LEN},{once:true});   // stagger, so twins are never in step
     v.addEventListener('playing',()=>v.classList.add('go'),{once:true});
     p.querySelector('.pi').append(v);v.play().catch(()=>{})},j*70+500)});
-$('wall').onclick=e=>{const p=e.target.closest('.p');if(!p)return;if(+p.dataset.i<S.length)show(+p.dataset.i);$('show').scrollIntoView({behavior:RM?'auto':'smooth'})};
 
 /* ---------- the sign greets whoever is filling in the form ---------- */
 let who='';
