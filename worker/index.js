@@ -7,6 +7,10 @@
 //   2. Acting videos   — the mp4s under acting/resources/ are over the 25 MiB
 //      asset limit, so they live in R2 (bucket hk-media, same key as the path)
 //      and are served from here with Range support so seeking works.
+//   3. Free-mockup uploads — /api/mockup/* and the private /mockup/files/* pages
+//      (worker/mockup.js, private R2 bucket hk-mockups); a daily cron sweeps them.
+
+import { handleMockup, sweepMockups } from './mockup.js';
 
 const MAX_FIELD = 5000;
 const GOOGLE_FILE = '/googlef482c8a3045fc8bc.html';
@@ -128,6 +132,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/form') return handleForm(request, env);
+    if (url.pathname.startsWith('/api/mockup/') || url.pathname.startsWith('/mockup/files/')) {
+      const r = await handleMockup(request, env);
+      if (r) return r;
+    }
     // Search Console's ownership file must answer 200 at its exact .html path; the assets
     // layer would 307 it to the extensionless URL (wrangler.jsonc run_worker_first).
     if (url.pathname === GOOGLE_FILE) {
@@ -139,5 +147,10 @@ export default {
       if (media) return media;
     }
     return env.ASSETS.fetch(request);
+  },
+  // Daily 09:17 UTC: finish day-old unsent mockup uploads, retry emails, drop rows past 90 days.
+  scheduled(event, env, ctx) {
+    ctx.waitUntil(sweepMockups(env, { now: event.scheduledTime ?? Date.now() })
+      .then((r) => console.log('mockup sweep', JSON.stringify(r)), (e) => console.error('mockup sweep failed', String(e))));
   },
 };

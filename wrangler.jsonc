@@ -21,12 +21,15 @@
     "SENDER": "Harrison Keen <hello@harrisonkeen.tech>",
     "OWNER_EMAIL": "keen_ha@outlook.com"
   },
-  // RESEND_API_KEY is a secret: wrangler secret put RESEND_API_KEY
+  // Secrets: RESEND_API_KEY, MOCKUP_LINK_SECRET (shared with the Reel Autopilot Worker): wrangler secret put <NAME>
   "d1_databases": [
     { "binding": "DB", "database_name": "hk-forms", "database_id": "46f0429e-fa46-43b0-98a7-d7a07e341cb5" }
   ],
   "r2_buckets": [
-    { "binding": "MEDIA", "bucket_name": "hk-media" }
+    { "binding": "MEDIA", "bucket_name": "hk-media" },
+    // Private: free-mockup uploads (worker/mockup.js). Never served from a public path; 90-day lifecycle rule.
+    { "binding": "MOCKUPS", "bucket_name": "hk-mockups" }
   ],
+  "triggers": { "crons": ["17 9 * * *"] },
   "observability": { "enabled": true }
 }
