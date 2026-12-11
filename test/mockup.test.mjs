@@ -363,3 +363,16 @@ test('the Worker routes /api/mockup/* and /mockup/files/* to the mockup handler,
   await Promise.all(waits);
   assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM mockup_submissions').first()).n, 0); // empty + stale → swept
 });
+
+test('site-wide cap: uploads stop once 20 GB arrived across all submissions in 24 h', async () => {
+  const w = world();
+  const { sid } = await w.start({ handle: 'a' });
+  await w.env.DB.prepare("INSERT INTO mockup_submissions (id, created_at, ip, username, bytes) VALUES ('x1', ?, '9.9.9.9', 'x', ?)")
+    .bind(new Date(T0 - H).toISOString(), 20480 * MB - 10).run();
+  const res = await w.put(sid, 'photo', 'a.jpg', BYTES.jpeg);
+  assert.equal(res.status, 409);
+  assert.match((await res.json()).error, /paused/);
+  assert.equal((await w.row(sid)).photos, 0);
+  await w.env.DB.prepare("UPDATE mockup_submissions SET created_at = ? WHERE id = 'x1'").bind(new Date(T0 - 25 * H).toISOString()).run();
+  assert.equal((await w.put(sid, 'photo', 'a.jpg', BYTES.jpeg)).status, 200);
+});

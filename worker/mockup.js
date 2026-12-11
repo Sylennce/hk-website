@@ -19,6 +19,7 @@ const HOUR = 3600e3;
 const OPEN_MS = 24 * HOUR;
 const KEEP_MS = 90 * 24 * HOUR;
 const MAX_TOTAL = 2048 * MB;
+const DAILY_ALL = 20480 * MB;   // all submissions together, per rolling 24 h: the page needs no link, so this caps abuse
 const MAX_MP = 1024 * MB;
 const PART = 50 * MB;
 const MAX_PARTS = 21;
@@ -86,13 +87,15 @@ const isOpen = (row, now) => row && row.status === 'open' && Date.parse(row.crea
 async function reserve(env, id, kind, bytes, now) {
   const k = KINDS[kind];
   const r = await env.DB.prepare(`UPDATE mockup_submissions SET ${k.col} = ${k.col} + 1, bytes = bytes + ?, next_n = next_n + 1
-    WHERE id = ? AND status = 'open' AND created_at > ? AND ${k.col} < ? AND bytes + ? <= ? RETURNING next_n`)
-    .bind(bytes, id, iso(now - OPEN_MS), k.cap, bytes, MAX_TOTAL).first();
+    WHERE id = ? AND status = 'open' AND created_at > ? AND ${k.col} < ? AND bytes + ? <= ?
+      AND (SELECT COALESCE(SUM(bytes), 0) FROM mockup_submissions WHERE created_at > ?) + ? <= ? RETURNING next_n`)
+    .bind(bytes, id, iso(now - OPEN_MS), k.cap, bytes, MAX_TOTAL, iso(now - OPEN_MS), bytes, DAILY_ALL).first();
   if (r) return { n: r.next_n };
   const row = await getRow(env, id);
   if (!row) return { res: err(404, 'This upload has expired. Reload the page to start again.') };
   if (!isOpen(row, now)) return { res: err(409, 'This upload is closed. Reload the page to start again.') };
   if (row[k.col] >= k.cap) return { res: err(409, `That's the limit: up to ${k.cap} ${k.words}.`) };
+  if (row.bytes + bytes <= MAX_TOTAL) return { res: err(409, 'Uploads are paused for today. Paste a link instead, or try again tomorrow.') };
   return { res: err(409, "That's over 2 GB in total. Send a link instead.") };
 }
 const release = (env, id, kind, bytes) => env.DB.prepare(`UPDATE mockup_submissions SET ${KINDS[kind].col} = ${KINDS[kind].col} - 1,
