@@ -22,3 +22,5 @@ acting/resources/Videos/*.mp4
 !harrison_keen_resume.pdf
 *.heic
 deploy.sh
+.dev.vars
+bin

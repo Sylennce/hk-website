@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>Your free mockup · Harrison Keen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0e0c0b;--ink:#f3ece2;--dim:#a79e92;--acc:#e8b96a;--cta:#ffd21f;--card:#151312e6;--line:#ffffff1a}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;min-height:100vh;min-height:100dvh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:after{content:"";position:fixed;left:50%;top:-30vh;width:120vmax;height:70vh;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,#ffe3b31c,transparent);z-index:0}
+[hidden]{display:none!important}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:Fraunces,serif;font-weight:300;letter-spacing:-.02em;font-size:clamp(38px,10vw,56px);line-height:1.02;margin:12px 0 12px}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{color:var(--dim);font-size:16px;line-height:1.5}
+form{display:grid;gap:26px;margin-top:30px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.q{display:block;font-weight:600;font-size:15px}
+.hint{display:block;color:var(--dim);font-size:13px;font-weight:400;margin-top:3px;line-height:1.45}
+.opt{color:var(--dim);font-weight:400}
+input[type=text],input[type=email],input[type=url]{font:inherit;font-size:16px;padding:13px 15px;border-radius:8px;border:1px solid #fff2;background:#ffffff08;color:inherit;width:100%;margin-top:9px;min-height:48px}
+input::placeholder{color:#fff5}
+input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.add{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #e8b96a77;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer;background:#e8b96a0d;transition:background .15s,border-color .15s}
+.add:hover{background:#e8b96a1f;border-color:var(--acc)}
+.add svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.file:focus-visible+.add{outline:2px solid var(--acc);outline-offset:2px}
+.or{display:block;color:var(--dim);font-size:13px;margin-top:10px}
+.list{list-style:none;display:grid;gap:8px;margin-top:10px}
+.list:empty{display:none}
+.item{position:relative;display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;background:#ffffff08;border:1px solid var(--line);overflow:hidden}
+.item.bad{border-color:#f0a08a88;cursor:pointer}
+.th{flex:none;width:48px;height:48px;border-radius:7px;background:#ffffff10;display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--dim);text-transform:uppercase}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{flex:1;min-width:0}
+.nm{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.item.bad .st{color:#f0a08a}
+.item.ok .st{color:var(--acc)}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc);transition:width .2s}
+.item.ok .bar,.item.bad .bar{display:none}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--dim);font-size:24px;line-height:1;cursor:pointer}
+.x:hover{color:var(--ink);background:#ffffff10}
+.btn{display:block;width:100%;min-height:56px;padding:16px 30px;border-radius:40px;background:var(--cta);color:#15100a;font:700 17px Inter,system-ui,sans-serif;border:0;cursor:pointer;transition:transform .15s,background .15s,opacity .15s;box-shadow:0 0 0 1px #fff3 inset,0 10px 34px #ffd21f55}
+.btn:hover{transform:translateY(-2px);background:#ffe04d}
+.btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.foot{color:var(--dim);font-size:13px;line-height:1.5;text-align:center;margin-top:-12px}
+.err{color:#f0a08a;font-size:14px;line-height:1.5;margin-top:8px}
+.err:empty{display:none}
+.done{text-align:center;margin-top:30px;padding:48px 24px;border:1px solid #e8b96a55;border-radius:16px;background:#1a1611;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.done svg{width:64px;height:64px;margin-bottom:14px}
+.done circle{stroke:var(--acc);stroke-width:2.5;fill:none}
+.done path{stroke:var(--acc);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h2{font-family:Fraunces,serif;font-weight:300;font-size:32px;line-height:1.1;margin-bottom:10px}
+.done p{color:var(--dim);line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main>
+  <p class="eyebrow">Free website mockup</p>
+  <h1>Let's build your <em>mockup</em></h1>
+  <p class="lede">Photos, your reel and your resume. That's all I need.</p>
+
+  <form id="f" novalidate>
+    <div>
+      <span class="q">Photos</span>
+      <span class="hint">Headshots, on-set, anything you like (up to 15)</span>
+      <input class="file" type="file" id="photos" accept="image/*,.heic,.heif" multiple>
+      <label class="add" for="photos"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Add photos</label>
+      <ul class="list" id="photo-list"></ul>
+    </div>
+
+    <div>
+      <label class="q" for="reel">Your reel</label>
+      <input type="url" id="reel" inputmode="url" autocomplete="off" placeholder="Paste a link: YouTube, Vimeo, IMDb…">
+      <span class="or">or</span>
+      <input class="file" type="file" id="videos" accept="video/mp4,video/quicktime,.mp4,.mov">
+      <label class="add" for="videos"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Upload a video</label>
+      <ul class="list" id="video-list"></ul>
+    </div>
+
+    <div>
+      <span class="q">Resume</span>
+      <span class="hint">PDF, Word or a photo of it</span>
+      <input class="file" type="file" id="resumes" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,.heic">
+      <label class="add" for="resumes"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Add resume</label>
+      <ul class="list" id="resume-list"></ul>
+    </div>
+
+    <div id="handle-box" hidden>
+      <label class="q" for="handle">Your Instagram handle</label>
+      <input type="text" id="handle" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname">
+      <p class="err" id="handle-err"></p>
+    </div>
+
+    <div>
+      <label class="q" for="vibe">The vibe you want <span class="opt">(optional)</span></label>
+      <input type="text" id="vibe" maxlength="1000" placeholder="Dark and moody, bright and fun…">
+    </div>
+
+    <div>
+      <label class="q" for="email">Email <span class="opt">(optional)</span></label>
+      <span class="hint">For sending you the mockup</span>
+      <input type="email" id="email" autocomplete="email" maxlength="200" placeholder="you@email.com">
+    </div>
+
+    <div>
+      <button class="btn" id="send" type="submit">Send it over</button>
+      <p class="err" id="send-err" role="alert"></p>
+    </div>
+    <p class="foot">Nothing to pay. I'll message you on Instagram when it's ready.</p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+    <h2>Got it.</h2>
+    <p>I'll be in touch on Instagram. I'll message you there as soon as your mockup is ready to see.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var MB = 1024 * 1024, PART = 50 * MB, SINGLE = 95 * MB;
+  var LIMITS = {
+    photo: { max: 30 * MB, cap: 15, size: '30 MB', many: 'photos' },
+    video: { max: 1024 * MB, cap: 2, size: '1 GB', many: 'videos' },
+    resume: { max: 20 * MB, cap: 2, size: '20 MB', many: 'resumes' }
+  };
+  var LISTS = { photo: 'photo-list', video: 'video-list', resume: 'resume-list' };
+  var $ = function (id) { return document.getElementById(id); };
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var handleRe = /^@?[A-Za-z0-9._]{1,30}$/;
+  var sid = null, starting = null, needHandle = !t, items = [], sent = false;
+
+  function api(method, path, body) {
+    return fetch(path, { method: method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
+  }
+  function handleVal() { return $('handle').value.trim(); }
+  function showHandle(msg) {
+    needHandle = true;
+    $('handle-box').hidden = false;
+    $('handle-err').textContent = msg || '';
+  }
+
+  // One submission per page visit. With no valid link, it waits for their handle.
+  function ensureStart(quiet) {
+    if (sid) return Promise.resolve(sid);
+    if (starting) return starting;
+    var body = {};
+    if (t) body.t = t;
+    if (handleRe.test(handleVal())) body.handle = handleVal();
+    if (!body.t && !body.handle) { showHandle('Add your Instagram handle first.'); return Promise.reject(new Error('handle')); }
+    starting = api('POST', '/api/mockup/start', body).then(function (j) {
+      starting = null;
+      if (j.sid) { sid = j.sid; if (j.needHandle) showHandle(''); return sid; }
+      if (j.status === 400) { t = ''; showHandle(quiet ? '' : 'Add your Instagram handle first.'); }
+      else $('send-err').textContent = j.error || 'Something went wrong. Try again in a moment.';
+      throw new Error('start');
+    }, function () { starting = null; $('send-err').textContent = 'No connection. Try again in a moment.'; throw new Error('start'); });
+    return starting;
+  }
+
+  function mb(n) { return n >= MB ? (n / MB).toFixed(n >= 10 * MB ? 0 : 1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function busy() { return items.some(function (it) { return it.state === 'up' || it.state === 'wait'; }); }
+  function refresh() { $('send').disabled = sent || busy(); }
+
+  function setState(it, state, text) {
+    it.state = state;
+    it.el.className = 'item' + (state === 'ok' ? ' ok' : state === 'bad' ? ' bad' : '');
+    it.st.textContent = text;
+    refresh();
+  }
+
+  function addItem(kind, file) {
+    var li = document.createElement('li');
+    var th = document.createElement('span'); th.className = 'th';
+    var ext = (file.name.split('.').pop() || '').slice(0, 4);
+    if (kind !== 'video' && /^image\/(jpeg|png|webp|gif)$/.test(file.type)) {
+      var img = document.createElement('img'); img.alt = '';
+      img.onerror = function () { th.textContent = ext; };
+      img.src = URL.createObjectURL(file);
+      th.appendChild(img);
+    } else th.textContent = kind === 'video' ? 'video' : ext;
+    var meta = document.createElement('span'); meta.className = 'meta';
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = file.name;
+    var st = document.createElement('span'); st.className = 'st';
+    meta.appendChild(nm); meta.appendChild(st);
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×';
+    x.setAttribute('aria-label', 'Remove ' + file.name);
+    var bar = document.createElement('span'); bar.className = 'bar';
+    li.appendChild(th); li.appendChild(meta); li.appendChild(x); li.appendChild(bar);
+    $(LISTS[kind]).appendChild(li);
+    var it = { kind: kind, file: file, el: li, st: st, bar: bar, state: 'wait', n: null, xhr: null };
+    items.push(it);
+    x.onclick = function (e) { e.stopPropagation(); remove(it); };
+    li.onclick = function () { if (it.state === 'bad') upload(it); };
+    return it;
+  }
+
+  function remove(it) {
+    if (it.xhr) it.xhr.abort();
+    if (it.state === 'ok' && it.n != null) api('DELETE', '/api/mockup/file?sid=' + encodeURIComponent(sid) + '&n=' + it.n);
+    items = items.filter(function (o) { return o !== it; });
+    it.el.remove();
+    refresh();
+  }
+
+  function put(url, blob, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open('PUT', url);
+      x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded); };
+      x.onload = function () { var j = {}; try { j = JSON.parse(x.responseText); } catch (e) {} j.status = x.status; resolve(j); };
+      x.onerror = function () { reject(new Error('net')); };
+      x.onabort = function () { reject(new Error('abort')); };
+      x.send(blob);
+      put.last = x;
+    });
+  }
+
+  function fail(it, msg) { setState(it, 'bad', msg || "Didn't upload, tap to retry"); }
+
+  function upload(it) {
+    setState(it, 'wait', 'Waiting…');
+    ensureStart().then(function () {
+      if (items.indexOf(it) < 0) return;
+      setState(it, 'up', 'Uploading…');
+      var size = it.file.size;
+      var progress = function (done) { it.bar.style.width = Math.min(100, done / size * 100) + '%'; it.st.textContent = 'Uploading… ' + Math.floor(done / size * 100) + '%'; };
+      var q = 'sid=' + encodeURIComponent(sid) + '&name=' + encodeURIComponent(it.file.name);
+      var run = it.kind === 'video' && size > SINGLE ? multipart(it, q, progress) : single(it, q, progress);
+      return run.then(function (j) {
+        it.xhr = null;
+        if (j && j.ok) { it.n = j.n; setState(it, 'ok', 'Uploaded · ' + mb(size)); }
+        else if (j && (j.status === 415 || j.status === 413 || j.status === 409)) fail(it, j.error);
+        else fail(it);
+      }, function (e) { it.xhr = null; if (e.message !== 'abort') fail(it); });
+    }, function () { if (items.indexOf(it) >= 0) setState(it, 'wait', 'Waiting for your Instagram handle'); });
+  }
+
+  function single(it, q, progress) {
+    var p = put('/api/mockup/file?' + q + '&kind=' + it.kind, it.file, progress);
+    it.xhr = put.last;
+    return p;
+  }
+
+  function multipart(it, q, progress) {
+    var size = it.file.size;
+    return api('POST', '/api/mockup/mp/create?' + q + '&size=' + size).then(function (c) {
+      if (!c.ok) return c;
+      var parts = [], count = Math.ceil(size / PART), i = 0;
+      function next() {
+        if (items.indexOf(it) < 0) return Promise.reject(new Error('abort'));
+        if (i >= count) return api('POST', '/api/mockup/mp/complete', { sid: sid, key: c.key, uploadId: c.uploadId, parts: parts });
+        var from = i * PART, blob = it.file.slice(from, Math.min(size, from + PART));
+        var p = put('/api/mockup/mp/part?sid=' + encodeURIComponent(sid) + '&key=' + encodeURIComponent(c.key) + '&uploadId=' + encodeURIComponent(c.uploadId) + '&n=' + (i + 1),
+          blob, function (d) { progress(from + d); });
+        it.xhr = put.last;
+        return p.then(function (j) { if (!j.ok) return j; parts.push(j.part); i++; return next(); });
+      }
+      return next();
+    });
+  }
+
+  function pick(kind, input) {
+    var lim = LIMITS[kind];
+    var errs = [];
+    Array.prototype.forEach.call(input.files, function (file) {
+      var have = items.filter(function (o) { return o.kind === kind; }).length;
+      if (have >= lim.cap) { errs.push('Up to ' + lim.cap + ' ' + lim.many + '.'); return; }
+      if (file.size > lim.max) {
+        errs.push(file.name + ' is too big: ' + lim.many + ' can be up to ' + lim.size + (kind === 'video' ? '. Paste a link to it instead.' : '.'));
+        return;
+      }
+      upload(addItem(kind, file));
+    });
+    input.value = '';
+    $('send-err').textContent = errs.filter(function (e, i, a) { return a.indexOf(e) === i; }).join(' ');
+  }
+  $('photos').onchange = function () { pick('photo', this); };
+  $('videos').onchange = function () { pick('video', this); };
+  $('resumes').onchange = function () { pick('resume', this); };
+
+  // A handle typed after files were picked: start, then send whatever was waiting for it.
+  $('handle').addEventListener('change', function () {
+    if (!handleRe.test(handleVal())) { if (handleVal()) $('handle-err').textContent = 'That doesn\'t look like an Instagram handle.'; return; }
+    $('handle-err').textContent = '';
+    if (!sid) items.forEach(function (it) { if (it.state === 'wait') upload(it); });
+  });
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sent || busy()) return;
+    var err = $('send-err');
+    err.textContent = '';
+    var reel = $('reel').value.trim();
+    var hasMedia = items.some(function (it) { return it.state === 'ok' && (it.kind === 'photo' || it.kind === 'video'); });
+    if (!hasMedia && !reel) { err.textContent = 'Add a photo or your reel first.'; return; }
+    if (needHandle && !handleRe.test(handleVal())) { showHandle('Add your Instagram handle.'); $('handle').focus(); return; }
+    sent = true; refresh();
+    $('send').textContent = 'Sending…';
+    ensureStart().then(function () {
+      return api('POST', '/api/mockup/finish', { sid: sid, handle: handleVal() || undefined, reel_links: reel || undefined,
+        vibe: $('vibe').value.trim() || undefined, email: $('email').value.trim() || undefined });
+    }).then(function (j) {
+      if (j.ok) { $('f').hidden = true; $('done').hidden = false; window.scrollTo(0, 0); return; }
+      throw new Error(j.error || 'Something went wrong. Try again.');
+    }).catch(function (x) {
+      sent = false; refresh();
+      $('send').textContent = 'Send it over';
+      if (x.message !== 'handle' && x.message !== 'start') err.textContent = x.message === 'Failed to fetch' ? 'No connection. Try again.' : x.message;
+    });
+  });
+
+  if (t) ensureStart(true).catch(function () {}); else showHandle('');
+  refresh();
+})();
+</script>
+</body></html>
