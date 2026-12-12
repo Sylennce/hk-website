@@ -2,3 +2,8 @@
 # re-checking, so a replaced image needs a new filename.
 /acting/resources/web/*
   Cache-Control: public, max-age=2592000
+
+# Websites-page site clips. A re-recorded clip always gets a new filename, so these
+# can be kept 30 days too (and Now showing's fetched-ahead clip is used straight from cache).
+/websites/media/*
+  Cache-Control: public, max-age=2592000
