@@ -366,8 +366,8 @@ const LEN=5;                                   // seconds in every clip
 
 /* ---------- hero wall: every poster is the real site, moving ---------- */
 /* orders chosen so the same site never sits next to itself, even diagonally */
-/* phones: 2 a row x 8 rows (16:9 each, so nothing is cropped) */
-(PH?[3,2,10,9,1,0,2,6,7,5,8,4,3,9,0,10]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])])
+/* phones: 2 a row x 8 rows (16:9 each, so nothing is cropped); no Natasha on phones (his call 2026-12-12) */
+(PH?[3,2,5,9,1,0,2,6,7,5,8,4,3,9,0,1]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])])
  .forEach(([f,clip,fit],j)=>$('wall').insertAdjacentHTML('beforeend',
   `<div class="p up" data-clip="${clip}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${fit?' fit':''}">${img(f)}</span></div>`));
 /* phones: only posters outside the veil's dark middle band (28–72% of the hero, ~93% black) play; the ones behind the
