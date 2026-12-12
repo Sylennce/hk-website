@@ -58,8 +58,8 @@ section,footer{position:relative;z-index:2}
 /* ---------- now showing ---------- */
 .show .stage{max-width:min(900px,calc((100vh - 400px) * 1.777));min-width:min(100%,520px);margin:0 auto;position:relative}
 .show .slides{position:relative;overflow:hidden;aspect-ratio:16/9;background:#151312}
-.show .slides video{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;opacity:0;transition:opacity .9s}
-.show .slides video.on{opacity:1}
+.show .slides video,.show .slides img.clip{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;opacity:0;transition:opacity .9s}
+.show .slides video.on,.show .slides img.clip.on{opacity:1}
 .cap{text-align:center;margin-top:24px;min-height:96px}
 .cap b{display:block;font-family:Fraunces;font-weight:300;font-size:28px}
 .cap em{display:block;color:var(--dim);font-size:16px;line-height:1.55;font-style:normal;margin:6px auto 0}
@@ -205,8 +205,8 @@ section{scroll-margin-top:52px}
  .nav nav a:after{content:"";position:absolute;inset:-9px -4px -10px}
 }
 @media(max-aspect-ratio:3/4){
- .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;align-content:center;inset:0;gap:8px}   /* phones: 2x3 phone-shaped posters, centred, top and bottom rows run off the screen */
- .p{aspect-ratio:9/16}   /* phone clips are 9:16 too, so each poster shows the whole frame, uncropped */
+ .wall{grid-template-columns:1fr;grid-template-rows:none;align-content:center;inset:0;gap:8px}   /* phones: one column of 4 full-width posters, centred; the end ones run off the screen */
+ .p{aspect-ratio:16/9}   /* exactly the clips' own 16:9, so nothing is cropped */
  #hero{min-height:560px}
  .veil{background:linear-gradient(#0e0c0b66,#0e0c0be8 28%,#0e0c0bf2 50%,#0e0c0be8 72%,#0e0c0b66)}
  .pitch .btn{padding:19px 40px;font-size:18px}
@@ -355,23 +355,30 @@ const FIT=new Set(['harrison-keen']);   // name runs edge to edge in the clip: s
 const $=id=>document.getElementById(id);
 const img=f=>`<img class="fill" src="images/${f}.jpg" alt="">`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* iPhone/iPad (every iOS browser is WebKit): play clips as <img src="x.mp4">, a silent animated image with no media
+   controls. A <video> there gets Firefox's pause / ±10s / mute overlay. Falls back to <video> if the image errors.
+   ?heroimg forces this path for testing in desktop WebKit. Each <img> gets its own ?query so two never share a timeline. */
+let IMG=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)||/[?&]heroimg\b/.test(location.search);
 const rot=()=>(Math.random()*6-3).toFixed(1)+'deg';
 const LEN=5;                                   // seconds in every clip
 
 /* ---------- hero wall: every poster is the real site, moving ---------- */
 /* orders chosen so the same site never sits next to itself, even diagonally */
-/* phones get fewer, bigger posters: the sites' own PHONE hero loads (9:16, from the Website Marketing library), file base <slug>-p */
-const PW=['haylie-hansen','joseph-mckerricher','suzan-nowaczynski','michael-wattel','noah-stephens','brooklyn-hislop'];
-(matchMedia('(max-aspect-ratio:3/4)').matches?PW.map(f=>[f+'-p',f+'-p']):[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10].map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])]))
+/* phones get fewer, bigger posters: one column of 4, the sharper 960w player clips */
+const PW=['haylie-hansen','joseph-mckerricher','suzan-nowaczynski','michael-wattel'];
+(matchMedia('(max-aspect-ratio:3/4)').matches?PW.map(f=>[f,f+'-l']):[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10].map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])]))
  .forEach(([f,clip,fit],j)=>$('wall').insertAdjacentHTML('beforeend',
   `<div class="p up" data-clip="${clip}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${fit?' fit':''}">${img(f)}</span></div>`));
 if(!RM)[...$('wall').children].forEach((p,j)=>{
   if(getComputedStyle(p).display==='none')return;
-  setTimeout(()=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-    v.src=`media/${p.dataset.clip}.mp4`;
-    v.addEventListener('loadedmetadata',()=>{v.currentTime=(j*1.7)%LEN},{once:true});   // stagger, so twins are never in step
-    v.addEventListener('playing',()=>v.classList.add('go'),{once:true});
-    p.querySelector('.pi').append(v);v.play().catch(()=>{})},j*70+500)});
+  setTimeout(()=>{const pi=p.querySelector('.pi'),u=`media/${p.dataset.clip}.mp4`;
+    const vid=()=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+      v.src=u;
+      v.addEventListener('loadedmetadata',()=>{v.currentTime=(j*1.7)%LEN},{once:true});   // stagger, so twins are never in step
+      v.addEventListener('playing',()=>v.classList.add('go'),{once:true});
+      pi.append(v);v.play().catch(()=>{})};
+    if(!IMG)return vid();
+    const im=new Image();im.alt='';im.onload=()=>pi.append(im);im.onerror=vid;im.src=`${u}?w=${j}`},j*70+500)});
 
 /* ---------- the sign greets whoever is filling in the form ---------- */
 let who='';
@@ -388,9 +395,11 @@ S.forEach((s,i)=>$('thumbs').insertAdjacentHTML('beforeend',`<button type="butto
 function cue(v,i){const u=`media/${S[(i+S.length)%S.length][0]}-l.mp4`;
   if(v.dataset.u!==u){v.dataset.u=u;v.removeAttribute('poster');v.preload='auto';v.src=u}}
 let pend=null;                                  // starts the clip that is waiting for its first frame
-function show(i){ai=(i+S.length)%S.length;const s=S[ai],nx=cur===va?vb:va,old=cur,t=++tok;let done=false;
+function show(i){ai=(i+S.length)%S.length;const s=S[ai],t=++tok;
   $('acap').innerHTML=`<b>${s[1]}</b><em>${s[2]}</em>`+(SOON.has(s[0])?`<span class="soon">Coming Soon</span>`:`<a href="${s[3]||`https://harrisonkeen.github.io/${s[0]}/`}" target="_blank" rel="noopener">See the live site ↗</a>`);
   [...$('thumbs').children].forEach((b,j)=>b.classList.toggle('on',j==ai));clearTimeout(due);
+  if(IMG&&!RM)return showImg(s,t);
+  const nx=cur===va?vb:va,old=cur;let done=false;
   const swap=still=>{if(done||t!==tok)return;done=true;pend=null;
     if(still)nx.poster=`images/${s[0]}.jpg`;
     nx.classList.add('on');old.classList.remove('on');cur=nx;
@@ -402,6 +411,12 @@ function show(i){ai=(i+S.length)%S.length;const s=S[ai],nx=cur===va?vb:va,old=cu
   // play() is what makes iPhones fetch a first frame. Autoplay refused (Low Power Mode) or 8s of nothing: show the still.
   pend=()=>{setTimeout(()=>swap(true),8000);nx.play().catch(e=>{if(e&&e.name==='NotAllowedError')swap(true)})};
   if(inView)pend()}
+/* iOS: each clip is a fresh <img> (starts from its first frame), faded in over the last one once it has loaded */
+function showImg(s,t){const im=new Image(),sl=va.parentNode;im.alt='';im.className='clip';
+  im.onload=()=>{if(t!==tok)return;sl.append(im);im.offsetWidth;im.classList.add('on');
+    const olds=[...sl.querySelectorAll('img.clip')].filter(x=>x!==im);setTimeout(()=>olds.forEach(x=>x.remove()),950);arm()};
+  im.onerror=()=>{if(t!==tok)return;IMG=false;sl.querySelectorAll('img.clip').forEach(x=>x.remove());show(ai)};   // no mp4-in-img: back to <video>
+  im.src=`media/${s[0]}-l.mp4?p=${t}`}
 function arm(){clearTimeout(due);due=setTimeout(()=>inView?show(ai+1):arm(),LEN*1000+400)}
 $('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
 show(0);
