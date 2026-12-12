@@ -205,8 +205,8 @@ section{scroll-margin-top:52px}
  .nav nav a:after{content:"";position:absolute;inset:-9px -4px -10px}
 }
 @media(max-aspect-ratio:3/4){
- .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:calc((100vw - 8px) * 9 / 32);align-content:center;inset:0;gap:14px 8px}   /* phones: two posters a row, rows down the screen, centred; the end rows run off. Rows are set to the posters' real 16:9 height (left to the grid, they were squeezed ~25px short and overlapped); row gap > the tilt's reach */
- .p{aspect-ratio:16/9}   /* exactly the clips' own 16:9, so nothing is cropped */
+ .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:calc(100vw * 9 / 32);align-content:center;inset:0;gap:0}   /* phones: two posters a row, rows down the screen, centred; the end rows run off. Rows are set to the posters' real 16:9 height (left to the grid, they were squeezed ~25px short and overlapped). No gaps: each poster is 2px bigger than its cell all round, so the slight tilt only ever overlaps a hair, never opens a gap */
+ .p{aspect-ratio:auto;margin:-2px}   /* cell is the clips' own 16:9; the poster fills it + 2px each side, so nothing visible is cropped */
  .p .pi{filter:none;transition:none}.p .pi:after{content:"";position:absolute;inset:0;background:#000;opacity:.58}   /* same darkness as brightness(.42), but a flat layer instead of a filter re-run on every frame of 16 clips: phones stutter less */
  #hero{min-height:560px}
  .veil{background:linear-gradient(#0e0c0b66,#0e0c0be8 28%,#0e0c0bf2 50%,#0e0c0be8 72%,#0e0c0b66)}
