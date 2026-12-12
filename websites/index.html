@@ -205,7 +205,7 @@ section{scroll-margin-top:52px}
  .nav nav a:after{content:"";position:absolute;inset:-9px -4px -10px}
 }
 @media(max-aspect-ratio:3/4){
- .wall{grid-template-columns:1fr;grid-template-rows:none;align-content:center;inset:0;gap:8px}   /* phones: one column of 4 full-width posters, centred; the end ones run off the screen */
+ .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;align-content:center;inset:0;gap:8px}   /* phones: two posters a row, rows down the screen, centred; the end rows run off */
  .p{aspect-ratio:16/9}   /* exactly the clips' own 16:9, so nothing is cropped */
  #hero{min-height:560px}
  .veil{background:linear-gradient(#0e0c0b66,#0e0c0be8 28%,#0e0c0bf2 50%,#0e0c0be8 72%,#0e0c0b66)}
@@ -364,9 +364,8 @@ const LEN=5;                                   // seconds in every clip
 
 /* ---------- hero wall: every poster is the real site, moving ---------- */
 /* orders chosen so the same site never sits next to itself, even diagonally */
-/* phones get fewer, bigger posters: one column of 4, the sharper 960w player clips */
-const PW=['haylie-hansen','joseph-mckerricher','suzan-nowaczynski','michael-wattel'];
-(matchMedia('(max-aspect-ratio:3/4)').matches?PW.map(f=>[f,f+'-l']):[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10].map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])]))
+/* phones: 2 a row x 8 rows (16:9 each, so nothing is cropped) */
+(matchMedia('(max-aspect-ratio:3/4)').matches?[3,2,10,9,1,0,2,6,7,5,8,4,3,9,0,10]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])])
  .forEach(([f,clip,fit],j)=>$('wall').insertAdjacentHTML('beforeend',
   `<div class="p up" data-clip="${clip}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${fit?' fit':''}">${img(f)}</span></div>`));
 if(!RM)[...$('wall').children].forEach((p,j)=>{
