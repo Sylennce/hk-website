@@ -205,8 +205,9 @@ section{scroll-margin-top:52px}
  .nav nav a:after{content:"";position:absolute;inset:-9px -4px -10px}
 }
 @media(max-aspect-ratio:3/4){
- .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;align-content:center;inset:0;gap:8px}   /* phones: two posters a row, rows down the screen, centred; the end rows run off */
+ .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:calc((100vw - 8px) * 9 / 32);align-content:center;inset:0;gap:14px 8px}   /* phones: two posters a row, rows down the screen, centred; the end rows run off. Rows are set to the posters' real 16:9 height (left to the grid, they were squeezed ~25px short and overlapped); row gap > the tilt's reach */
  .p{aspect-ratio:16/9}   /* exactly the clips' own 16:9, so nothing is cropped */
+ .p .pi{filter:none;transition:none}.p .pi:after{content:"";position:absolute;inset:0;background:#000;opacity:.58}   /* same darkness as brightness(.42), but a flat layer instead of a filter re-run on every frame of 16 clips: phones stutter less */
  #hero{min-height:560px}
  .veil{background:linear-gradient(#0e0c0b66,#0e0c0be8 28%,#0e0c0bf2 50%,#0e0c0be8 72%,#0e0c0b66)}
  .pitch .btn{padding:19px 40px;font-size:18px}
@@ -359,17 +360,22 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
    controls. A <video> there gets Firefox's pause / ±10s / mute overlay. Falls back to <video> if the image errors.
    ?heroimg forces this path for testing in desktop WebKit. Each <img> gets its own ?query so two never share a timeline. */
 let IMG=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)||/[?&]heroimg\b/.test(location.search);
-const rot=()=>(Math.random()*6-3).toFixed(1)+'deg';
+const PH=matchMedia('(max-aspect-ratio:3/4)').matches;   // phone-shaped screen: the 2-a-row wall
+const rot=()=>((Math.random()-.5)*(PH?2.4:6)).toFixed(1)+'deg';   // phones tilt less, so neighbours don't cover each other's edges
 const LEN=5;                                   // seconds in every clip
 
 /* ---------- hero wall: every poster is the real site, moving ---------- */
 /* orders chosen so the same site never sits next to itself, even diagonally */
 /* phones: 2 a row x 8 rows (16:9 each, so nothing is cropped) */
-(matchMedia('(max-aspect-ratio:3/4)').matches?[3,2,10,9,1,0,2,6,7,5,8,4,3,9,0,10]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])])
+(PH?[3,2,10,9,1,0,2,6,7,5,8,4,3,9,0,10]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])])
  .forEach(([f,clip,fit],j)=>$('wall').insertAdjacentHTML('beforeend',
   `<div class="p up" data-clip="${clip}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${fit?' fit':''}">${img(f)}</span></div>`));
+/* phones: only posters outside the veil's dark middle band (28–72% of the hero, ~93% black) play; the ones behind the
+   headline, or centred off the screen, stay as their still. Fewer clips decoding at once = a smoother first load. Clips start once the headline is up. */
+const hr=$('hero').getBoundingClientRect();
 if(!RM)[...$('wall').children].forEach((p,j)=>{
   if(getComputedStyle(p).display==='none')return;
+  if(PH){const r=p.getBoundingClientRect(),c=(r.top+r.height/2-hr.top)/hr.height;if(c<0||c>1||(c>.26&&c<.74))return}
   setTimeout(()=>{const pi=p.querySelector('.pi'),u=`media/${p.dataset.clip}.mp4`;
     const vid=()=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
       v.src=u;
@@ -377,7 +383,7 @@ if(!RM)[...$('wall').children].forEach((p,j)=>{
       v.addEventListener('playing',()=>v.classList.add('go'),{once:true});
       pi.append(v);v.play().catch(()=>{})};
     if(!IMG)return vid();
-    const im=new Image();im.alt='';im.onload=()=>pi.append(im);im.onerror=vid;im.src=`${u}?w=${j}`},j*70+500)});
+    const im=new Image();im.alt='';im.onload=()=>pi.append(im);im.onerror=vid;im.src=`${u}?w=${j}`},PH?900+j*90:j*70+500)});
 
 /* ---------- the sign greets whoever is filling in the form ---------- */
 let who='';
