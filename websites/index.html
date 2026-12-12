@@ -205,7 +205,8 @@ section{scroll-margin-top:52px}
  .nav nav a:after{content:"";position:absolute;inset:-9px -4px -10px}
 }
 @media(max-aspect-ratio:3/4){
- .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(8,1fr);inset:-1% 0;gap:8px}   /* 8 rows keep each poster near 16:9, so names aren't cropped */
+ .wall{grid-template-columns:repeat(2,1fr);grid-template-rows:none;align-content:center;inset:0;gap:8px}   /* phones: 2x3 phone-shaped posters, centred, top and bottom rows run off the screen */
+ .p{aspect-ratio:9/16}   /* phone clips are 9:16 too, so each poster shows the whole frame, uncropped */
  #hero{min-height:560px}
  .veil{background:linear-gradient(#0e0c0b66,#0e0c0be8 28%,#0e0c0bf2 50%,#0e0c0be8 72%,#0e0c0b66)}
  .pitch .btn{padding:19px 40px;font-size:18px}
@@ -359,12 +360,15 @@ const LEN=5;                                   // seconds in every clip
 
 /* ---------- hero wall: every poster is the real site, moving ---------- */
 /* orders chosen so the same site never sits next to itself, even diagonally */
-(matchMedia('(max-aspect-ratio:3/4)').matches?[3,2,10,9,1,0,2,6,7,5,8,4,3,9,0,10]:[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10]).forEach((o,j)=>$('wall').insertAdjacentHTML('beforeend',
-  `<div class="p up" data-i="${o}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${FIT.has(W[o][0])?' fit':''}">${img(W[o][0])}</span></div>`));
+/* phones get fewer, bigger posters: the sites' own PHONE hero loads (9:16, from the Website Marketing library), file base <slug>-p */
+const PW=['haylie-hansen','joseph-mckerricher','suzan-nowaczynski','michael-wattel','noah-stephens','brooklyn-hislop'];
+(matchMedia('(max-aspect-ratio:3/4)').matches?PW.map(f=>[f+'-p',f+'-p']):[2,3,6,0,10,8,5,7,1,0,4,9,9,2,3,10].map(o=>[W[o][0],W[o][0]+'-s',FIT.has(W[o][0])]))
+ .forEach(([f,clip,fit],j)=>$('wall').insertAdjacentHTML('beforeend',
+  `<div class="p up" data-clip="${clip}" style="--r:${rot()};--d:${(j*.05).toFixed(2)}s"><span class="pi${fit?' fit':''}">${img(f)}</span></div>`));
 if(!RM)[...$('wall').children].forEach((p,j)=>{
   if(getComputedStyle(p).display==='none')return;
   setTimeout(()=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-    v.src=`media/${W[p.dataset.i][0]}-s.mp4`;
+    v.src=`media/${p.dataset.clip}.mp4`;
     v.addEventListener('loadedmetadata',()=>{v.currentTime=(j*1.7)%LEN},{once:true});   // stagger, so twins are never in step
     v.addEventListener('playing',()=>v.classList.add('go'),{once:true});
     p.querySelector('.pi').append(v);v.play().catch(()=>{})},j*70+500)});
