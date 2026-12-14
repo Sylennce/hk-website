@@ -129,6 +129,7 @@ form input,form textarea{font:inherit;padding:14px 15px;border-radius:8px;border
 form textarea{min-height:84px;resize:vertical}
 form .btn{width:100%;padding:18px 30px;font-size:17px}
 .fine{font-size:13px;color:var(--dim);text-align:center}
+.fine a{color:inherit;text-underline-offset:3px}
 .alt{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px;margin-top:12px}.alt a{color:var(--ink);padding:10px 0}
 .err{color:#f0a08a;font-size:14px;line-height:1.5}
 .mq{display:inline-block;position:relative;padding:22px 34px 26px;margin:-8px 0 0 -6px}
@@ -332,13 +333,13 @@ section{scroll-margin-top:52px}
     <p class="lead">Actor, singer, dancer, comedian, model: if people book you for what you do, this is for you. Send your name and a link to your work, and I'll come back with ideas for your site.</p>
     <ul class="ticks"><li>Nothing to pay now</li><li>A reply within a couple of days</li><li>Free mockups before you pay</li></ul>
     <div class="alt"><a href="mailto:keen_ha@outlook.com">keen_ha@outlook.com</a><a href="https://www.instagram.com/harrison.keen/" target="_blank" rel="noopener">@harrison.keen</a></div></div>
-  <div><form id="form" name="websites-enquiry" method="POST" action="/api/form"><input type="hidden" name="form-name" value="websites-enquiry"><input type="hidden" name="source" id="src" value="direct"><p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><input name="name" id="fname" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required><input name="links" placeholder="A link to your Instagram" aria-label="A link to your Instagram"><textarea name="message" placeholder="The vibe you want (optional)" aria-label="The vibe you want (optional)"></textarea><p class="err" id="err" role="alert" hidden>That didn't send. Try again, or email me directly at keen_ha@outlook.com.</p><button class="btn" id="send" type="submit"><span class="spin"></span><span class="lbl">Build my site</span></button><p class="fine">Takes about a minute. No payment now.</p></form>
+  <div><form id="form" name="websites-enquiry" method="POST" action="/api/form"><input type="hidden" name="form-name" value="websites-enquiry"><input type="hidden" name="source" id="src" value="direct"><p class="hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><input name="name" id="fname" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required><input name="links" placeholder="A link to your Instagram" aria-label="A link to your Instagram"><textarea name="message" placeholder="The vibe you want (optional)" aria-label="The vibe you want (optional)"></textarea><p class="err" id="err" role="alert" hidden>That didn't send. Try again, or email me directly at keen_ha@outlook.com.</p><button class="btn" id="send" type="submit"><span class="spin"></span><span class="lbl">Build my site</span></button><p class="fine">Takes about a minute. No payment now. By sending, you agree to my <a href="/privacy/">Privacy Policy</a>.</p></form>
     <div class="done" id="done" role="status" aria-live="polite"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M20 33 l8 8 16-17"/></svg>
       <h3>Message sent.</h3><p>Thanks! I'll read it and get back to you within a couple of days.</p><button type="button" id="again">Send another</button></div></div>
   </div>
 </section>
 
-<footer>© 2026 Harrison Keen · <a href="/">Home</a> · <a href="/acting/">Acting</a></footer>
+<footer>© 2026 Harrison Keen · <a href="/">Home</a> · <a href="/acting/">Acting</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></footer>
 
 <a class="btn" id="pill" href="#contact">Build my site</a>
 

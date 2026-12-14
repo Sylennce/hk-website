@@ -53,6 +53,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transpa
 .btn:hover{transform:translateY(-2px);background:#ffe04d}
 .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
 .foot{color:var(--dim);font-size:13px;line-height:1.5;text-align:center;margin-top:-12px}
+.foot a{color:inherit;text-underline-offset:3px}
 .err{color:#f0a08a;font-size:14px;line-height:1.5;margin-top:8px}
 .err:empty{display:none}
 .done{text-align:center;margin-top:30px;padding:48px 24px;border:1px solid #e8b96a55;border-radius:16px;background:#1a1611;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
@@ -117,7 +118,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transpa
       <button class="btn" id="send" type="submit">Send it over</button>
       <p class="err" id="send-err" role="alert"></p>
     </div>
-    <p class="foot">Nothing to pay. I'll message you on Instagram when it's ready.</p>
+    <p class="foot">Nothing to pay. I'll message you on Instagram when it's ready. By sending, you agree to my <a href="/privacy/">Privacy Policy</a>.</p>
   </form>
 
   <div class="done" id="done" hidden>
