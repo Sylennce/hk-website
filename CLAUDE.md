@@ -65,6 +65,9 @@ How the pieces fit (`wrangler.jsonc`):
 
 The old Netlify project still exists, unused, as a fallback. Switching back = delete the Worker
 custom domain and re-add the apex `A 75.2.60.5` (DNS only). `netlify.toml` stays only for that reason.
+Its builds are **Stopped** (2026-12-14): left Git-linked, every push to `main` also ran a Netlify
+production deploy (~15 credits each) and burned half the monthly free credits in two days. Switching
+back also means Project configuration → Build & deploy → Build settings → Build status → Active.
 
 ## Architecture
 
