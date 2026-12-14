@@ -85,7 +85,9 @@ Nine standalone pages, each its own `index.html`:
   enquiry form and the /mockup/ send button, and the Stripe invoice memo / onboarding email / renewal invoices
   ("By paying this invoice you agree to the terms at harrisonkeen.tech/terms"). Feedback-page tokens and fonts,
   680px reading column, relative `../privacy/`/`../terms/` cross-links. **His rules:** free mock-up first, then
-  **no refunds once paid** (build, instalments, renewals); no business-name registration for now. When what the
+  **no refunds once paid** (build, instalments, renewals); no business-name registration for now. Age to agree = the
+  age of majority where the client lives (18 most of the US, 19 BC), not BC's 19 for everyone; younger clients' parent or
+  guardian agrees and pays (section 2, carved out of governing law in section 15). When what the
   business collects or which services it uses changes (new form field, new tool, new AI vendor), update the
   Privacy Policy's lists and its date in the same change.
 - `acting/index.html` — acting portfolio, **redesigned and live 2026-11-12**: B&W cover hero with camera flashes, Featured work posters, press timeline, Reels, Photos, Credits (three columns that end level), Socials, Casting & bookings. Own look like the home and Websites pages (Google Fonts, CSS custom properties), so the shared `acting/`+`tech/` styling notes below now describe `tech/` only. **Generated file — don't hand-edit:** the source is `drafts/hk-acting-draft-3/` (`index.html` + `shared.js`, gitignored); change it there, then run `python3 drafts/hk-acting-draft-3/build_live.py`, which inlines the script, swaps in live paths and drops the mockup panel. Images it loads are in `acting/resources/web/`. The old page is in git history before this date.
