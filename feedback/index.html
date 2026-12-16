@@ -30,8 +30,8 @@ fieldset{border:0}
 .price .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #fff1}
 .price .row label{font-size:14px;line-height:1.4;color:var(--ink)}
 .cad{position:relative;flex:none;width:118px}
-.cad:before{content:"C$";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:15px;pointer-events:none}
-.cad input{font:inherit;font-size:16px;width:100%;padding:12px 12px 12px 38px;border-radius:8px;border:1px solid #fff2;background:#ffffff08;color:inherit;-moz-appearance:textfield;appearance:textfield}
+.cad:before{content:"US$";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:15px;pointer-events:none}
+.cad input{font:inherit;font-size:16px;width:100%;padding:12px 12px 12px 46px;border-radius:8px;border:1px solid #fff2;background:#ffffff08;color:inherit;-moz-appearance:textfield;appearance:textfield}
 .cad input::-webkit-outer-spin-button,.cad input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .cad input::placeholder{color:#fff3}
 .cad input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
@@ -94,7 +94,8 @@ footer a{color:var(--dim)}
     <div><label class="q" for="change">Is there anything I could do to improve the process?</label><textarea name="change" id="change"></textarea></div>
 
     <fieldset class="price">
-      <legend class="q">What's a site like yours worth?<span class="hint">Four quick numbers in Canadian dollars for the website itself, not the domain. Picture buying it today. There are no wrong answers, and this stays between us.</span></legend>
+      <legend class="q">What's a site like yours worth?<span class="hint">Four quick numbers in US dollars for the website itself, not the domain. Picture buying it today. There are no wrong answers, and this stays between us.</span></legend>
+      <input type="hidden" name="price_currency" value="USD">
       <div class="row"><label for="price_too_cheap">At what price would this product be so cheap that you would question its quality or believe it wouldn't work?</label><span class="cad"><input type="number" name="price_too_cheap" id="price_too_cheap" min="0" step="any" inputmode="decimal"></span></div>
       <div class="row"><label for="price_bargain">At what price would you consider this product to be a bargain or a great deal?</label><span class="cad"><input type="number" name="price_bargain" id="price_bargain" min="0" step="any" inputmode="decimal"></span></div>
       <div class="row"><label for="price_expensive">At what price would this product start to feel expensive, right at the edge of your budget, yet you would still strongly consider buying it?</label><span class="cad"><input type="number" name="price_expensive" id="price_expensive" min="0" step="any" inputmode="decimal"></span></div>

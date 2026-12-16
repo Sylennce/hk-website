@@ -32,6 +32,14 @@ test('enquiry is stored and emailed with reply-to', async () => {
   assert.match(db.rows[1].sql, /emailed = 1/);
 });
 
+test('feedback keeps the price currency tag', async () => {
+  const db = fakeDB();
+  await handleForm(post({ 'form-name': 'client-feedback', rating: '5', price_bargain: '150', price_currency: 'USD' }), env(db), okMail([]));
+  const data = JSON.parse(db.rows[0].a[2]);
+  assert.equal(data.price_currency, 'USD');
+  assert.equal(data.price_bargain, '150');
+});
+
 test('honeypot is accepted silently and nothing kept', async () => {
   const db = fakeDB(); const sent = [];
   const res = await handleForm(post({ 'form-name': 'client-feedback', rating: '5', 'bot-field': 'spam' }), env(db), okMail(sent));

@@ -25,7 +25,7 @@ export const FORMS = {
   'client-feedback': {
     page: '/feedback/',
     fields: ['client', 'site', 'rating', 'loved', 'change',
-      'price_too_cheap', 'price_bargain', 'price_expensive', 'price_too_expensive',
+      'price_too_cheap', 'price_bargain', 'price_expensive', 'price_too_expensive', 'price_currency',
       'testimonial', 'display_name', 'role', 'consent', 'referrals'],
     subject: (d) => `Client feedback: ${d.display_name || d.client || 'unknown'} (${d.rating || '?'}★)`,
     replyTo: () => undefined,
